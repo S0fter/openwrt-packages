@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Build and publish OPKG feed
+    name: Build and publish OPKG feeds
     runs-on: ubuntu-latest
     steps:
       - name: Checkout feed repository
@@ -37,7 +37,7 @@ jobs:
           make -j"$(nproc)"
           sudo make install
 
-      - name: Generate OPKG index and signature
+      - name: Generate architecture-specific OPKG feeds
         env:
           USIGN_KEY: ${{ secrets.USIGN_KEY }}
         run: |
@@ -48,14 +48,13 @@ jobs:
             exit 1
           fi
 
-          mkdir -p site/all
           set -- packages/*.ipk
           if [ ! -f "$1" ]; then
             echo "::error::No IPK packages found in packages/."
             exit 1
           fi
 
-          cp packages/*.ipk site/all/
+          mkdir -p site/all site/aarch64_cortex-a53 site/mips_24kc site/mipsel_24kc
           printf '%s\n' "$USIGN_KEY" > "$RUNNER_TEMP/key-build.sig"
 
           KEY_HEX=$(tail -n 1 "$RUNNER_TEMP/key-build.sig" | base64 -d | xxd -p -c 999 | tr -d '\n')
@@ -67,25 +66,88 @@ jobs:
           {
             echo "untrusted comment: public key ${KEY_HEX:64:16}"
             echo "${KEY_HEX:0:4}${KEY_HEX:64:16}${KEY_HEX:144:64}" | xxd -r -p | base64 -w 0
-          } > site/all/key-build.pub
+          } > "$RUNNER_TEMP/key-build.pub"
 
-          : > site/all/Packages
-          for ipk in site/all/*.ipk; do
+          : > "$RUNNER_TEMP/universal.list"
+          : > "$RUNNER_TEMP/architecture.list"
+
+          for ipk in packages/*.ipk; do
             control=$(tar -xOzf "$ipk" ./control.tar.gz 2>/dev/null | tar -xzOf - ./control 2>/dev/null || tar -xOzf "$ipk" control.tar.gz | tar -xzOf - control)
-            {
-              printf '%s\n' "$control"
-              printf 'Filename: %s\n' "$(basename "$ipk")"
-              printf 'Size: %s\n' "$(stat -c%s "$ipk")"
-              printf 'SHA256sum: %s\n\n' "$(sha256sum "$ipk" | awk '{print $1}')"
-            } >> site/all/Packages
+            arch=$(printf '%s\n' "$control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
+
+            if [ -z "$arch" ]; then
+              echo "::error::No Architecture field in $ipk"
+              exit 1
+            fi
+
+            case "$arch" in
+              all|noarch)
+                cp "$ipk" site/all/
+                printf '%s\n' "$ipk" >> "$RUNNER_TEMP/universal.list"
+                ;;
+              aarch64_*|arm_*|mips*|ramips*)
+                mkdir -p "site/$arch"
+                cp "$ipk" "site/$arch/"
+                printf '%s\n' "$arch" >> "$RUNNER_TEMP/architecture.list"
+                ;;
+              *)
+                echo "Skipping unsupported architecture '$arch': $(basename "$ipk")"
+                ;;
+            esac
           done
 
-          gzip -9nc site/all/Packages > site/all/Packages.gz
-          usign -S -m site/all/Packages -s "$RUNNER_TEMP/key-build.sig" -x site/all/Packages.sig
-          rm -f "$RUNNER_TEMP/key-build.sig"
+          sort -u "$RUNNER_TEMP/architecture.list" -o "$RUNNER_TEMP/architecture.list"
 
+          build_index() {
+            feed_dir="$1"
+            : > "$feed_dir/Packages"
+
+            for ipk in "$feed_dir"/*.ipk; do
+              [ -f "$ipk" ] || continue
+              control=$(tar -xOzf "$ipk" ./control.tar.gz 2>/dev/null | tar -xzOf - ./control 2>/dev/null || tar -xOzf "$ipk" control.tar.gz | tar -xzOf - control)
+              {
+                printf '%s\n' "$control"
+                printf 'Filename: %s\n' "$(basename "$ipk")"
+                printf 'Size: %s\n' "$(stat -c%s "$ipk")"
+                printf 'SHA256sum: %s\n\n' "$(sha256sum "$ipk" | awk '{print $1}')"
+              } >> "$feed_dir/Packages"
+            done
+
+            gzip -9nc "$feed_dir/Packages" > "$feed_dir/Packages.gz"
+            cp "$RUNNER_TEMP/key-build.pub" "$feed_dir/key-build.pub"
+            usign -S -m "$feed_dir/Packages" -s "$RUNNER_TEMP/key-build.sig" -x "$feed_dir/Packages.sig"
+          }
+
+          build_index site/all
+
+          while IFS= read -r arch; do
+            [ -n "$arch" ] || continue
+            feed_dir="site/$arch"
+
+            while IFS= read -r universal_ipk; do
+              [ -n "$universal_ipk" ] || continue
+              cp "$universal_ipk" "$feed_dir/"
+            done < "$RUNNER_TEMP/universal.list"
+
+            build_index "$feed_dir"
+          done < "$RUNNER_TEMP/architecture.list"
+
+          # Keep the common router architectures available even before their
+          # first architecture-specific package is published.
+          for arch in aarch64_cortex-a53 mips_24kc mipsel_24kc; do
+            if [ ! -f "site/$arch/Packages" ]; then
+              mkdir -p "site/$arch"
+              while IFS= read -r universal_ipk; do
+                [ -n "$universal_ipk" ] || continue
+                cp "$universal_ipk" "site/$arch/"
+              done < "$RUNNER_TEMP/universal.list"
+              build_index "site/$arch"
+            fi
+          done
+
+          rm -f "$RUNNER_TEMP/key-build.sig"
           touch site/.nojekyll
-          ls -lh site/all/
+          find site -maxdepth 2 -type f -printf '%p\n' | sort
 
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
