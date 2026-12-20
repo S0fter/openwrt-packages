@@ -1,0 +1,96 @@
+name: Publish OpenWrt package feed
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "packages/*.ipk"
+      - ".github/workflows/publish-feed.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openwrt-feed-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish OPKG feed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feed repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake xxd
+
+      - name: Build usign
+        run: |
+          git clone --depth 1 https://github.com/openwrt/usign.git
+          cd usign
+          mkdir build
+          cd build
+          cmake ..
+          make -j"$(nproc)"
+          sudo make install
+
+      - name: Generate OPKG index and signature
+        env:
+          USIGN_KEY: ${{ secrets.USIGN_KEY }}
+        run: |
+          set -eu
+
+          if [ -z "$USIGN_KEY" ]; then
+            echo "::error::Repository secret USIGN_KEY is not configured."
+            exit 1
+          fi
+
+          mkdir -p site/all
+          set -- packages/*.ipk
+          if [ ! -f "$1" ]; then
+            echo "::error::No IPK packages found in packages/."
+            exit 1
+          fi
+
+          cp packages/*.ipk site/all/
+          printf '%s\n' "$USIGN_KEY" > "$RUNNER_TEMP/key-build.sig"
+
+          KEY_HEX=$(tail -n 1 "$RUNNER_TEMP/key-build.sig" | base64 -d | xxd -p -c 999 | tr -d '\n')
+          [ "${#KEY_HEX}" -eq 208 ] || {
+            echo "::error::Invalid USIGN_KEY (expected 104-byte usign secret key)."
+            exit 1
+          }
+
+          {
+            echo "untrusted comment: public key ${KEY_HEX:64:16}"
+            echo "${KEY_HEX:0:4}${KEY_HEX:64:16}${KEY_HEX:144:64}" | xxd -r -p | base64 -w 0
+          } > site/all/key-build.pub
+
+          : > site/all/Packages
+          for ipk in site/all/*.ipk; do
+            control=$(tar -xOzf "$ipk" ./control.tar.gz 2>/dev/null | tar -xzOf - ./control 2>/dev/null || tar -xOzf "$ipk" control.tar.gz | tar -xzOf - control)
+            {
+              printf '%s\n' "$control"
+              printf 'Filename: %s\n' "$(basename "$ipk")"
+              printf 'Size: %s\n' "$(stat -c%s "$ipk")"
+              printf 'SHA256sum: %s\n\n' "$(sha256sum "$ipk" | awk '{print $1}')"
+            } >> site/all/Packages
+          done
+
+          gzip -9nc site/all/Packages > site/all/Packages.gz
+          usign -S -m site/all/Packages -s "$RUNNER_TEMP/key-build.sig" -x site/all/Packages.sig
+          rm -f "$RUNNER_TEMP/key-build.sig"
+
+          touch site/.nojekyll
+          ls -lh site/all/
+
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true
