@@ -1,17 +1,32 @@
 # S0fter OpenWrt package feed
 
-Central OPKG feed for packages built by S0fter projects.
+Central package feed for IPK packages built by S0fter projects.
 
-## Feed layout
+## OPKG feed
 
-The `all/` directory contains the feed index and IPK packages. Architecture-specific feeds can be added later if needed.
+Feed URL:
 
-## Client setup
+`https://s0fter.github.io/openwrt-packages/all`
 
-The feed URL and signing-key installation instructions will be added after the first successful publication.
+After the first successful publication, install the feed signing key and add the source on OpenWrt 24.10 and earlier:
+
+```sh
+wget https://s0fter.github.io/openwrt-packages/all/key-build.pub -O /tmp/key-build.pub
+opkg-key add /tmp/key-build.pub
+echo "src/gz s0fter https://s0fter.github.io/openwrt-packages/all" >> /etc/opkg/customfeeds.conf
+opkg update
+```
+
+Then install packages by their package names, for example:
+
+```sh
+opkg install luci-app-tailscale-community
+```
 
 ## Publishing
 
-Project workflows upload IPK packages to this repository. The central publishing workflow regenerates `Packages`, `Packages.gz`, and `Packages.sig` and publishes the feed through GitHub Pages.
+Project workflows upload built `.ipk` files to `packages/`. The central workflow regenerates `Packages`, `Packages.gz`, and `Packages.sig`, then publishes the feed through GitHub Pages.
 
-Do not commit private signing keys or other secrets to this repository.
+The repository secret `USIGN_KEY` contains the private signing key. Never commit or publish that key.
+
+Additional projects can publish their IPK packages to this repository using a repository-scoped token with Contents read/write permission.
