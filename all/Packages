@@ -1,0 +1,173 @@
+Package: luci-app-tailscale-community
+Version: 4.6.0.20261220-r9
+Depends: libc, tailscale, ip-full, luci-base
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/tokisaki-galaxy/luci-app-tailscale-community
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Description:  LuCI support for Tailscale
+Filename: luci-app-tailscale-community_4.6.0.20261220-r9_all.ipk
+Size: 23717
+SHA256sum: 586f5fd66851965a2b45015f3b4455af96551d670ca2f5ff1a38bd744a65de16
+
+Package: luci-app-zerotier
+Version: 1.2.4-r1.s0fter-r16
+Depends: libc, zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/S0fter/luci-app-zerotier/
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 112640
+Description:  Provides Web UI for ZeroTier Service.
+Filename: luci-app-zerotier-1.2.4-1.s0fter-r16.ipk
+Size: 25419
+SHA256sum: 0e9c60e1262625c40457aa3140b2bd866c95dffccea05d1355b482400702aae7
+
+Package: luci-i18n-tailscale-community-es
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - Español (Spanish)
+Filename: luci-i18n-tailscale-community-es_0.261220.57895_all.ipk
+Size: 5594
+SHA256sum: c3d17b5f4802dbe6c70d269153e22ab913d9ed93eea6f642600932037a9aac13
+
+Package: luci-i18n-tailscale-community-pl
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - Polski (Polish)
+Filename: luci-i18n-tailscale-community-pl_0.261220.57895_all.ipk
+Size: 5620
+SHA256sum: d1307ba6377116e62d8c59db63538129349b0c0bda3b0c466dfdd1a69c4fe4b8
+
+Package: luci-i18n-tailscale-community-ru
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 30720
+Description:  Translation for luci-app-tailscale-community - Русский (Russian)
+Filename: luci-i18n-tailscale-community-ru_0.261220.57895_all.ipk
+Size: 6197
+SHA256sum: 3ff6d1d7258f8faf30afea23c513405894064a545215c6147e7142838139ce0f
+
+Package: luci-i18n-tailscale-community-zh-cn
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - 简体中文 (Simplified Chinese)
+Filename: luci-i18n-tailscale-community-zh-cn_0.261220.57895_all.ipk
+Size: 5404
+SHA256sum: ae031ff789b3766e81860711d5eaeaf6612a39c3f23fcda5358c77767274228d
+
+Package: luci-i18n-tailscale-community-zh-tw
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - 正體中文 (Traditional Chinese)
+Filename: luci-i18n-tailscale-community-zh-tw_0.261220.57895_all.ipk
+Size: 5399
+SHA256sum: aabbdb5c4d9a04eb39d26201a9e4bf515c197555cd1f674ba47f2fee04901407
+
+Package: luci-i18n-zerotier-ru
+Version: 1.2.4-r1.s0fter-r16
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-zerotier - Русский (Russian)
+Filename: luci-i18n-zerotier-ru_1.2.4-r1.s0fter-r16_all.ipk
+Size: 3419
+SHA256sum: 23c16cbd4ef229b53e591c9460cda9b063b1c0f9b53d0216751d3917009bdb16
+
+Package: luci-i18n-zerotier-zh-cn
+Version: 1.2.4-r1.s0fter-r16
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 10240
+Description:  Translation for luci-app-zerotier - 简体中文 (Simplified Chinese)
+Filename: luci-i18n-zerotier-zh-cn_1.2.4-r1.s0fter-r16_all.ipk
+Size: 2635
+SHA256sum: 1a6a872f0191e512e1f1c3072ae396d8c735c2a9a995b618a62b14e818f899af
+
+Package: luci-i18n-zerotier-zh-tw
+Version: 1.2.4-r1.s0fter-r16
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 10240
+Description:  Translation for luci-app-zerotier - 正體中文 (Traditional Chinese)
+Filename: luci-i18n-zerotier-zh-tw_1.2.4-r1.s0fter-r16_all.ipk
+Size: 2657
+SHA256sum: 70524ca69a6eaf838620de6054ae148d29ddaa1d591a2556665e8da227b3ab2e
+
+Package: luci-mod-dashboard
+Version: 126.345.78676~54e74e2.s0fter-r23
+Depends: libc, luci-base, libiwinfo20230701, ucode-mod-uloop
+Source: feeds/luci/modules/luci-mod-dashboard
+SourceName: luci-mod-dashboard
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784936613
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 215040
+Description:  LuCI Dashboard Pages
+Filename: luci-mod-dashboard_126.345.78676~54e74e2.s0fter-r23_all.ipk
+Size: 49536
+SHA256sum: d7f1e1e345af478518c9c32641dc8d78ecd4c85f14c322b3e4cba768fdc38bbd
+
