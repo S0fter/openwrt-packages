@@ -64,7 +64,7 @@ jobs:
           }
 
           {
-            echo "untrusted comment: public key ${KEY_HEX:64:16}"
+            echo "untrusted comment: S0fter OpenWrt packages feed - https://github.com/S0fter/openwrt-packages"
             echo "${KEY_HEX:0:4}${KEY_HEX:64:16}${KEY_HEX:144:64}" | xxd -r -p | base64 -w 0
           } > "$RUNNER_TEMP/key-build.pub"
 
