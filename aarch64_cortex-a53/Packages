@@ -1,0 +1,277 @@
+Package: busybox
+Version: 1.36.1-r4.custom
+Depends: libc, jsonfilter
+Conflicts: busybox-selinux
+Alternatives: 300:/bin/ps:/bin/busybox
+Source: feeds/base/package/utils/busybox
+SourceName: busybox
+License: GPL-2.0
+LicenseFiles: LICENSE archival/libarchive/bz/LICENSE
+Section: base
+Require-User: ntp=123:ntp=123
+SourceDateEpoch: 1784594867
+URL: http://busybox.net/
+CPE-ID: cpe:/a:busybox:busybox
+Essential: yes
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: aarch64_cortex-a53
+Installed-Size: 552960
+Description:  The Swiss Army Knife of embedded Linux.
+ It slices, it dices, it makes Julian Fries.
+Filename: busybox_1.36.1-r4.custom_aarch64_cortex-a53.ipk
+Size: 246808
+SHA256sum: 064d1a59ea7e8d22bb15f24428f401b8c1ea17a337707c7e86c12423a0a0b953
+
+Package: far2l-full
+Version: 2.9.1.20261229
+Depends: libc, libstdcpp6, libarchive-noopenssl, libneon, libssh, libxml2-16
+Source: /__w/far2l-openwrt/far2l-openwrt/far2l
+SourceName: far2l
+License: GPL-2
+LicenseFiles: LICENSE.txt
+Section: utils
+SourceDateEpoch: 1797421033
+URL: https://github.com/elfmz/far2l
+Architecture: aarch64_cortex-a53
+Installed-Size: 28098560
+Description:  Linux port of FAR Manager v2 (http://farmanager.com)
+ .
+ Build with Colorer and NetRocks plugins
+Filename: far2l-full_2.9.1.20261229_aarch64_cortex-a53.ipk
+Size: 6063568
+SHA256sum: 33db82f9cfb5758dd4c9a24d414fea5b2aa901367962044d550cf88a0360f67e
+
+Package: luci-app-tailscale-community
+Version: 4.6.0.20261220-r9
+Depends: libc, tailscale, ip-full, luci-base
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/tokisaki-galaxy/luci-app-tailscale-community
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Description:  LuCI support for Tailscale
+Filename: luci-app-tailscale-community_4.6.0.20261220-r9_all.ipk
+Size: 23717
+SHA256sum: 586f5fd66851965a2b45015f3b4455af96551d670ca2f5ff1a38bd744a65de16
+
+Package: luci-app-wireguard-custom
+Version: 1.0-2
+Depends: libc, luci-base, wireguard-tools
+Source: package/luci-app-wireguard-custom
+License: Apache-2.0
+Section: luci
+Maintainer: JustMe
+Architecture: all
+Installed-Size: 1984
+Description:  Simple status page for WireGuard interfaces using wg show dump.
+Filename: luci-app-wireguard-custom_1.0-2_all.ipk
+Size: 2693
+SHA256sum: 15f0d066427c116a153a59b73b5bab6efce3e7a17c188adb019e8cb2957680cc
+
+Package: luci-app-xinfc
+Version: 1.1-r1
+Depends: libc, i2c-tools, libstdcpp6
+Source: feeds/base/luci-app-xinfc
+SourceName: luci-app-xinfc
+Section: luci
+SourceDateEpoch: 1740062056
+Maintainer: VoidNullNil
+Architecture: all
+Installed-Size: 92160
+Description:  A LuCI web interface to configure Wi-Fi credentials and write them to NFC using the xinfc-wsc tool.
+Filename: luci-app-xinfc_1.1-r1_all.ipk
+Size: 13839
+SHA256sum: fbfd14cc3fc2714e44b891123aac8be66a316d1e3e42e3a2ffa7e338ca80d482
+
+Package: luci-app-zerotier
+Version: 1.2.4-r1.s0fter-r18
+Depends: libc, zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/S0fter/luci-app-zerotier/
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 143360
+Description:  Provides Web UI for ZeroTier Service.
+Filename: luci-app-zerotier-1.2.4-1.s0fter-r18_all.ipk
+Size: 31864
+SHA256sum: a90b17b3006d6cd241cbc811c44b4c1de8c7635f5d55d485e05978049a2a3c53
+
+Package: luci-i18n-tailscale-community-es
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - Español (Spanish)
+Filename: luci-i18n-tailscale-community-es_0.261220.57895_all.ipk
+Size: 5594
+SHA256sum: c3d17b5f4802dbe6c70d269153e22ab913d9ed93eea6f642600932037a9aac13
+
+Package: luci-i18n-tailscale-community-pl
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - Polski (Polish)
+Filename: luci-i18n-tailscale-community-pl_0.261220.57895_all.ipk
+Size: 5620
+SHA256sum: d1307ba6377116e62d8c59db63538129349b0c0bda3b0c466dfdd1a69c4fe4b8
+
+Package: luci-i18n-tailscale-community-ru
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 30720
+Description:  Translation for luci-app-tailscale-community - Русский (Russian)
+Filename: luci-i18n-tailscale-community-ru_0.261220.57895_all.ipk
+Size: 6197
+SHA256sum: 3ff6d1d7258f8faf30afea23c513405894064a545215c6147e7142838139ce0f
+
+Package: luci-i18n-tailscale-community-zh-cn
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - 简体中文 (Simplified Chinese)
+Filename: luci-i18n-tailscale-community-zh-cn_0.261220.57895_all.ipk
+Size: 5404
+SHA256sum: ae031ff789b3766e81860711d5eaeaf6612a39c3f23fcda5358c77767274228d
+
+Package: luci-i18n-tailscale-community-zh-tw
+Version: 0.261220.57895
+Depends: libc, luci-app-tailscale-community
+Source: feeds/base/luci-app-tailscale-community
+SourceName: luci-app-tailscale-community
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Tokisaki-Galaxy <moebest@outlook.jp>
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-tailscale-community - 正體中文 (Traditional Chinese)
+Filename: luci-i18n-tailscale-community-zh-tw_0.261220.57895_all.ipk
+Size: 5399
+SHA256sum: aabbdb5c4d9a04eb39d26201a9e4bf515c197555cd1f674ba47f2fee04901407
+
+Package: luci-i18n-zerotier-ru
+Version: 1.2.4-r1.s0fter-r18
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 20480
+Description:  Translation for luci-app-zerotier - Русский (Russian)
+Filename: luci-i18n-zerotier-ru_1.2.4-r1.s0fter-r18_all.ipk
+Size: 3406
+SHA256sum: ff51935a34afb46c71ca09a15b18e5ac1573b2008ba8dd87d4ae4dff6b7512b2
+
+Package: luci-i18n-zerotier-zh-cn
+Version: 1.2.4-r1.s0fter-r18
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 10240
+Description:  Translation for luci-app-zerotier - 简体中文 (Simplified Chinese)
+Filename: luci-i18n-zerotier-zh-cn_1.2.4-r1.s0fter-r18_all.ipk
+Size: 2631
+SHA256sum: 1519debaf5fcf0d83c9f69a2adf7cb57288f6975781b1798c6921e5c2a82305b
+
+Package: luci-i18n-zerotier-zh-tw
+Version: 1.2.4-r1.s0fter-r18
+Depends: libc, luci-app-zerotier
+Source: /feed/luci/applications/luci-app-zerotier
+SourceName: luci-app-zerotier
+License: GPL-3.0-only
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: S0fter
+Architecture: all
+Installed-Size: 10240
+Description:  Translation for luci-app-zerotier - 正體中文 (Traditional Chinese)
+Filename: luci-i18n-zerotier-zh-tw_1.2.4-r1.s0fter-r18_all.ipk
+Size: 2657
+SHA256sum: de6908369ea8ba2406fadcd274d492462f9dfdc9f2c45088332d33a777d86497
+
+Package: luci-mod-dashboard
+Version: 126.345.78676~54e74e2.s0fter-r23
+Depends: libc, luci-base, libiwinfo20230701, ucode-mod-uloop
+Source: feeds/luci/modules/luci-mod-dashboard
+SourceName: luci-mod-dashboard
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784936613
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 215040
+Description:  LuCI Dashboard Pages
+Filename: luci-mod-dashboard_126.345.78676~54e74e2.s0fter-r23_all.ipk
+Size: 49536
+SHA256sum: d7f1e1e345af478518c9c32641dc8d78ecd4c85f14c322b3e4cba768fdc38bbd
+
+Package: luci-theme-argon
+Version: 3.2.3
+Depends: libc, luci-base, wget-ssl, ca-bundle, jsonfilter, ucode-mod-math, flock, coreutils, coreutils-timeout
+Source: feeds/base/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1727094886
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 301762
+Description:  Argon Theme
+Filename: luci-theme-argon_3.2.3_all.ipk
+Size: 302999
+SHA256sum: f5f76cc545e67c3c48b3f9f62b9d2a192688425ef24b956b4337df9937a9936b
+
+Package: maclookup
+Version: 1.0-r2
+Depends: libc
+Source: feeds/base/maclookup
+SourceName: maclookup
+License: MIT
+Section: utils
+SourceDateEpoch: 1784877710
+Maintainer: JustMe
+Architecture: all
+Installed-Size: 296960
+Description:  Lightweight MAC vendor lookup script (offline + online).
+Filename: maclookup_1.0-r2_all.ipk
+Size: 289904
+SHA256sum: 2ec28d6170386af97d454826c363186a91eafdaa5420715a826be624f359c84b
+
